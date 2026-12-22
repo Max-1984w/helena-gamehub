@@ -46,7 +46,8 @@ window.alert=t=>{const d=document.createElement('div');d.className='toast';d.set
 const CI=['M13 2 4 14h7l-1 8 9-12h-7Z','M12 3l9 18H3Z','M5 21V10a7 7 0 0 1 14 0v11l-3.5-3-3.500 3-3.500-3ZM9 10h.1M15 10h.1','M3 17v-5l3-6h12l3 6v5ZM7 17v2m10-2v2','M6 21h12M8 21l1-9H7V4h3v3h4V4h3v8h-2l1 9','M4 8h5a3 3 0 1 1 6 0h5v12H4Z','M3 20h5v-5h5v-5h5V5h3','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21c1-8 13-8 14 0m0-17a4 4 0 0 1 0 7m3 10c0-4-1-5-3-7','M2 8l10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6','M5 12h.1M12 12h.1M19 12h.1'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ops=a=>a.map(x=>`<option>${x}</option>`).join('');
-const ERR={'Invalid login credentials':'E-mail ou senha incorretos','Email not confirmed':'Confirme seu e-mail antes de entrar','User already registered':'Este e-mail já tem conta'};
+const falha=new URLSearchParams(location.hash.slice(1)).get('error_description')||new URLSearchParams(location.search).get('error_description');
+const ERR={'duplicate key value violates unique constraint "perfis_nome_key"':'Este nome já está em uso','Invalid login credentials':'E-mail ou senha incorretos','Email not confirmed':'Confirme seu e-mail antes de entrar','User already registered':'Este e-mail já tem conta'};
 const selo=s=>`<em class="s ${s}">${s}</em>`;
 const ok=r=>{if(r.error){alert(ERR[r.error.message]||r.error.message);throw r.error}return r.data};
 const btn=(t,f,c='')=>{const b=document.createElement('button');b.innerHTML=(IC[t]?svg(IC[t]):'')+esc(t);b.className=c;b.onclick=f;return b};
@@ -100,7 +101,7 @@ function perfil(id){
  m.oninput=null;const l=J.filter(j=>j.autor===id&&j.status==='aprovado'),meu=eu&&eu.id===id;
  db.from('perfis').select().eq('id',id).single().then(r=>{const u=ok(r);
   m.innerHTML=`<div class="l perfil"><span class="av">${esc(u.nome[0].toUpperCase())}</span><div><h1>${esc(u.nome)}</h1><span>${esc(u.papel)}, ${l.length} jogos, ${l.reduce((t,j)=>t+(N[j.id]||0),0)} partidas</span></div></div><p>${esc(u.bio)}</p>`;
-  if(meu){m.insertAdjacentHTML('beforeend',`<form id="bio"><label>Sobre você<textarea name="bio" maxlength="500">${esc(u.bio)}</textarea></label><button class="p">Salvar perfil</button></form>`);$('#bio').onsubmit=async e=>{e.preventDefault();ok(await db.from('perfis').update(campos(e.target)).eq('id',id));perfil(id)}}
+  if(meu){m.insertAdjacentHTML('beforeend',`<form id="bio"><label>Nome de usuário<input name="nome" required minlength="3" maxlength="30" value="${esc(u.nome)}"></label><label>Sobre você<textarea name="bio" maxlength="500">${esc(u.bio)}</textarea></label><button class="p">Salvar perfil</button></form>`);$('#bio').onsubmit=async e=>{e.preventDefault();ok(await db.from('perfis').update(campos(e.target)).eq('id',id));await carregar();perfil(id)}}
   grade('Jogos publicados',l);if(meu)grade('Favoritos',J.filter(j=>F.has(j.id)&&j.status==='aprovado'))});
 }
 const capa=j=>j.capa?`<img class="capa" src="${esc(j.capa)}" alt="">`:'<span class="capa"></span>';
@@ -118,6 +119,8 @@ async function jogo(j){
 }
 function entrar(){
  m.oninput=null;m.innerHTML=`<h1>Entrar</h1><form id="f"><label>Nome de usuário (só no cadastro)<input name="nome" maxlength="30" autocomplete="username"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha (mínimo 8 no cadastro)<input name="password" type="password" autocomplete="current-password"></label><button class="p" value="in">Entrar</button><button value="up">Criar conta</button><button value="rec">Recuperar senha</button></form>`;
+ $('#f').prepend(btn('Entrar com Google',async()=>{ok(await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}}))},'p'));
+ $('#f button').type='button';
  $('#f').onsubmit=async e=>{e.preventDefault();const d=campos(e.target),a=e.submitter.value,email=d.email.trim(),password=d.password,nome=d.nome.trim(),bs=e.target.querySelectorAll('button');
   bs.forEach(b=>b.disabled=true);
   try{
@@ -166,5 +169,5 @@ async function admin(aba='Visão geral',st=''){
  if(aba==='Usuários')tabela(U.map(u=>[`${u.nome} | ${u.papel} | ${u.banido?'banido':'ativo'}`,btn(u.banido?'Reativar':'Banir',async()=>{ok(await db.rpc('banir',{alvo:u.id,valor:!u.banido}));admin(aba)})]));
 }
 db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(novaSenha,500)});
-ir().then(()=>{if(recup)novaSenha()});
+ir().then(()=>{if(falha)alert('Não foi possível entrar: '+falha);if(recup)novaSenha()});
 </script></html>
