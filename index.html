@@ -1,0 +1,170 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fliperama Aberto</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--f:#0d0819;--p:#1a1030;--p2:#261846;--l:#38265f;--t:#fff;--m:#b7a8d9;--a:#ffcc33;--b:#9b4dff}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(800px 500px at 10% -10%,#3b1a7a99,transparent),radial-gradient(600px 400px at 100% 10%,#6b1f8a55,transparent),var(--f);color:var(--t);font:16px/1.5 Outfit,system-ui,sans-serif;min-height:100vh}
+h1,h2,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}h1{font-size:28px}h2{font-size:19px;margin:36px 0 14px}small{color:var(--m)}svg{width:18px;height:18px;flex:none}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px max(16px,calc(50vw - 640px));background:#0d0819dd;backdrop-filter:blur(14px);border-bottom:1px solid var(--l)}
+.logo{font-size:17px;font-weight:800;color:var(--a);text-shadow:0 0 18px #ffcc3366}header #q{flex:1;min-width:180px;border-radius:99px}#nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}#nav button{background:none;border-color:transparent}#nav button.p{background:var(--a)}#nav button:hover:not(.p){background:var(--p2)}
+main{max-width:1312px;margin:auto;padding:24px 16px 70px}main>*{animation:e .35s ease-out}@keyframes e{from{opacity:0;transform:translateY(6px)}}
+button,input,select,textarea{font:inherit;color:var(--t);background:var(--p2);border:1px solid var(--l);border-radius:12px;padding:9px 14px;transition:.2s}button{cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center}button:hover{border-color:var(--b);box-shadow:0 0 16px #9b4dff55}button:active{transform:scale(.96)}button:disabled{opacity:.5}button.p{background:var(--a);border-color:var(--a);color:#231800;font-weight:600}:focus-visible{outline:2px solid var(--a);outline-offset:2px}input:user-invalid{border-color:#ff5c7a}
+form{display:grid;gap:14px;max-width:560px;margin:auto;padding:28px;background:var(--p);border:1px solid var(--l);border-radius:24px;box-shadow:0 20px 60px #0008}form input,form select,form textarea{width:100%;background:var(--f)}textarea{min-height:100px}label{display:grid;gap:6px;color:var(--m)}main>h1:has(+form){text-align:center}
+.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.box{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:16px;overflow-x:auto}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}.c{background:var(--p);border:1px solid var(--l);border-radius:20px;overflow:hidden;transition:.25s}.c:hover{transform:translateY(-6px);border-color:var(--b);box-shadow:0 16px 40px #9b4dff44}.c .abre{display:block;width:100%;padding:0;border:0;border-radius:0;background:none;text-align:left}.c .abre:active{transform:none}.c .capa{transition:transform .4s}.c:hover .capa{transform:scale(1.06)}.c span.q{display:block;overflow:hidden}.c b{display:block;padding:12px 14px 0;font-size:18px}.c .i{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 14px 14px;color:var(--m);font-size:14px}
+.capa{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:radial-gradient(circle at 70% 25%,#c58bff,#5b25b8 45%,#22104a)}
+.hero{position:relative;min-height:440px;border-radius:28px;overflow:hidden;display:flex;align-items:flex-end;border:1px solid var(--l)}.hero>.capa{position:absolute;inset:0;height:100%;aspect-ratio:auto}.hero>div{position:relative;width:100%;padding:36px;background:linear-gradient(transparent,#0d0819ee 55%)}.hero h1{font-size:clamp(28px,5vw,52px);margin:40px 0 8px}.hero p{max-width:60ch;max-height:3em;overflow:hidden;color:var(--m)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}.cats button{flex-direction:column;padding:18px 8px;background:var(--p)}.cats svg{width:30px;height:30px;color:var(--a)}
+.loja{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px}.loja aside{align-self:start;position:sticky;top:84px}.loja aside label{display:flex;color:var(--m);padding:3px 0;cursor:pointer}
+dialog{width:min(560px,92vw);padding:0;background:var(--p);color:var(--t);border:1px solid var(--b);border-radius:22px}dialog::backdrop{background:#05020ccc}dialog>div{padding:18px}
+iframe{width:100%;height:72vh;border:0;border-radius:18px;background:#000}#area>.capa{max-width:760px;border-radius:20px}
+.av{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font:800 40px Unbounded,sans-serif;background:linear-gradient(135deg,var(--b),#ff5ca8);border:4px solid var(--a)}.av.mini{width:28px;height:28px;border:0;font-size:12px}
+.perfil{padding:28px;border-radius:24px;background:linear-gradient(120deg,#3b1a7a,var(--p));gap:20px}
+.s{font-style:normal;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--l)}.s.aprovado{background:#146c49}.s.pendente{background:#7d5c00}.s.rejeitado,.s.suspenso{background:#93294a}
+body:has(.adm){background:#100e17}.adm{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px}.adm aside{position:sticky;top:84px;align-self:start;display:grid;gap:6px;background:#181522;border-radius:14px;padding:12px}.adm aside button{justify-content:flex-start;border-radius:8px}.adm .box{background:#181522;border-color:#2d293b;border-radius:10px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.st div{background:#181522;border-left:4px solid var(--b);border-radius:10px;padding:14px}.st strong{display:block;font:800 30px Unbounded,sans-serif}
+.bar{display:grid;grid-template-columns:110px 1fr 32px;gap:10px;align-items:center;margin:8px 0}.bar i{height:10px;border-radius:9px;background:var(--b)}.col{display:flex;align-items:flex-end;gap:10px;height:170px}.col div{flex:1;text-align:center;font-size:12px;color:var(--m)}.col i{display:block;background:linear-gradient(var(--a),var(--b));border-radius:6px 6px 0 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #2d293b;font-size:14px}th{color:var(--m)}td .l{margin:0}
+.toast{position:fixed;right:16px;bottom:16px;z-index:20;max-width:min(380px,90vw);padding:14px 18px;background:var(--p2);border-left:5px solid var(--a);border-radius:12px;box-shadow:0 10px 40px #000a;animation:e .3s}
+.load{width:44px;height:44px;margin:80px auto;border:4px solid var(--l);border-top-color:var(--a);border-radius:50%;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+@media(max-width:800px){header{position:static}header #q{order:3;flex-basis:100%}#nav{width:100%;flex-wrap:nowrap;overflow-x:auto}#nav button{white-space:nowrap}.loja,.adm{grid-template-columns:minmax(0,1fr)}.loja aside,.adm aside{position:static}.adm aside{display:flex;overflow-x:auto}.hero{min-height:360px}.hero>div{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}.load{animation:r 1.5s linear infinite!important}}
+</style>
+<header><span class="logo">Fliperama Aberto</span><input id="q" type="search" placeholder="Buscar jogos" aria-label="Buscar jogos"><nav id="nav"></nav></header><main id="m"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// PREENCHA com os dados do seu projeto (Settings > API). Use só a chave anon/public.
+const URL_SB='https://omjckrauxcmnkrjyqzmk.supabase.co', CHAVE='sb_publishable_s166GQv7SaC4mvbtjL2E-g_s_evrq6m';
+const recup=location.hash.includes('type=recovery');
+const db=supabase.createClient(URL_SB,CHAVE), $=s=>document.querySelector(s), m=$('#m');
+const CATS=['Ação','Aventura','Terror','Corrida','Estratégia','Puzzle','Plataforma','Multiplayer','Educativos','Outros'];
+const MOT=['Conteúdo sexual ou explícito','Violência excessiva','Discurso de ódio','Racismo e discriminação','Golpes ou conteúdo malicioso','Spam','Outros'];
+let eu=null,J=[],F=new Set(),N={};
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const heart='M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6Z',play='M7 4l13 8-13 8Z',user='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-8 15-8 16 0';
+const IC={'Início':'M3 11l9-8 9 8v10H3Z',Detalhes:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',Biblioteca:'M4 4h4v16H4zM10 4h4v16h-4zM17 5l4 15',Favoritos:heart,Favoritar:heart,'Remover dos favoritos':heart,'Meus jogos':'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','Publicar jogo':'M12 16V4m-5 5 5-5 5 5M4 20h16',Admin:'M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z',Jogar:play,Testar:play,'Meu perfil':user,'Ver criador':user,'Entrar ou cadastrar':user,Sair:'M9 4H4v16h5m6-4 4-4-4-4m4 4H9',Denunciar:'M5 21V4h13l-3 4 3 4H5'};
+window.alert=t=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4500)};
+const CI=['M13 2 4 14h7l-1 8 9-12h-7Z','M12 3l9 18H3Z','M5 21V10a7 7 0 0 1 14 0v11l-3.5-3-3.500 3-3.500-3ZM9 10h.1M15 10h.1','M3 17v-5l3-6h12l3 6v5ZM7 17v2m10-2v2','M6 21h12M8 21l1-9H7V4h3v3h4V4h3v8h-2l1 9','M4 8h5a3 3 0 1 1 6 0h5v12H4Z','M3 20h5v-5h5v-5h5V5h3','M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21c1-8 13-8 14 0m0-17a4 4 0 0 1 0 7m3 10c0-4-1-5-3-7','M2 8l10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6','M5 12h.1M12 12h.1M19 12h.1'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ops=a=>a.map(x=>`<option>${x}</option>`).join('');
+const ERR={'Invalid login credentials':'E-mail ou senha incorretos','Email not confirmed':'Confirme seu e-mail antes de entrar','User already registered':'Este e-mail já tem conta'};
+const selo=s=>`<em class="s ${s}">${s}</em>`;
+const ok=r=>{if(r.error){alert(ERR[r.error.message]||r.error.message);throw r.error}return r.data};
+const btn=(t,f,c='')=>{const b=document.createElement('button');b.innerHTML=(IC[t]?svg(IC[t]):'')+esc(t);b.className=c;b.onclick=f;return b};
+const campos=f=>Object.fromEntries(new FormData(f));
+async function carregar(){
+ const u=(await db.auth.getUser()).data.user;
+ eu=u?ok(await db.from('perfis').select().eq('id',u.id).maybeSingle()):null;
+ J=ok(await db.from('jogos').select('id,autor,nome,descricao,categoria,capa,status,destaque,criado,motivo_status,perfis!jogos_autor_fkey(nome)').order('criado',{ascending:false}));
+ F=new Set(eu?ok(await db.from('favoritos').select('jogo')).map(x=>x.jogo):[]);
+ N=Object.fromEntries(((await db.from('contagem').select()).data||[]).map(x=>[x.jogo,x.total]));
+ const n=$('#nav');n.innerHTML='';n.append(btn('Início',()=>{$('#q').value='';lib()}),btn('Biblioteca',()=>lib(null,'Biblioteca')));
+ if(!eu)return n.append(btn('Entrar ou cadastrar',entrar,'p'));
+ n.append(btn('Favoritos',()=>lib(j=>F.has(j.id)&&j.status==='aprovado','Favoritos')),btn('Meus jogos',meus),btn('Publicar jogo',publicar,'p'));
+ n.append((()=>{const b=btn('Meu perfil',()=>perfil(eu.id));b.innerHTML=`<span class="av mini">${esc(eu.nome[0].toUpperCase())}</span>Meu perfil`;return b})());
+ if(eu.papel==='admin')n.append(btn('Admin',()=>admin()));
+ n.append(btn('Sair',async()=>{await db.auth.signOut();ir()}));
+}
+async function ir(){m.innerHTML='<div class="load" aria-label="Carregando"></div>';try{await carregar();lib()}catch(e){m.innerHTML='<div class="box"><h2>Não foi possível carregar</h2><p>Confira sua conexão e a configuração do Supabase.</p></div>';m.firstChild.append(btn('Tentar de novo',ir,'p'))}}
+function cartao(j){const a=document.createElement('article');a.className='c';
+ const b=btn('',()=>jogo(j),'abre');b.innerHTML=`<span class="q">${capa(j)}</span><b>${esc(j.nome)}</b>`;
+ const i=document.createElement('div');i.className='i';i.innerHTML=`<span>${esc(j.categoria)}<br>${N[j.id]||0} partidas ${j.status!=='aprovado'?selo(j.status):''}</span>`;i.append(btn('Detalhes',()=>espiar(j)));a.append(b,i);return a}
+function espiar(j){const d=document.createElement('dialog');d.innerHTML=`${capa(j)}<div><h2>${esc(j.nome)}</h2><small>${esc(j.categoria)}, por ${esc(j.perfis.nome)}, ${N[j.id]||0} partidas</small><p style="white-space:pre-wrap">${esc(j.descricao)}</p><div class="l"></div></div>`;
+ d.querySelector('.l').append(btn('Ver página do jogo',()=>{d.close();jogo(j)},'p'),btn('Fechar',()=>d.close()));d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
+function grade(titulo,l,alvo=m){if(!l.length)return;const s=document.createElement('section');s.innerHTML=`<h2>${titulo}</h2><div class="g"></div>`;s.lastChild.append(...l.map(cartao));alvo.append(s)}
+const pop=l=>[...l].sort((a,b)=>(N[b.id]||0)-(N[a.id]||0));
+function lib(filtro,titulo,cat=''){
+ const pub=J.filter(j=>j.status==='aprovado');m.innerHTML='';m.oninput=null;
+ if(!titulo&&!$('#q').value){
+  const top=pop(pub).sort((a,b)=>b.destaque-a.destaque).slice(0,3);
+  if(top.length){const h=document.createElement('section');h.className='hero';m.append(h);
+   const mostrar=k=>{const j=top[k];h.innerHTML=`${capa(j)}<div><h1>${esc(j.nome)}</h1><p>${esc(j.descricao)}</p><div class="l"></div></div>`;const a=h.querySelector('.l');a.append(btn('Jogar',()=>jogo(j),'p'),btn('Detalhes',()=>espiar(j)));if(top.length>1)top.forEach((x,n)=>a.append(btn(x.nome,()=>mostrar(n),n===k?'p':'')))};mostrar(0)}
+  else m.innerHTML='<div class="box"><h1>O palco está livre</h1><p>Nenhum jogo aprovado ainda.</p></div>';
+  m.insertAdjacentHTML('beforeend','<h2>Categorias</h2><div class="cats"></div>');
+  CATS.forEach((c,i)=>{const b=btn(c,()=>lib(null,'Biblioteca',c));b.innerHTML=svg(CI[i])+c;m.lastChild.append(b)});
+  const gosto=new Set(pub.filter(j=>F.has(j.id)).map(j=>j.categoria));
+  grade('Populares',pop(pub).filter(j=>N[j.id]).slice(0,4));grade('Lançamentos recentes',pub.slice(0,4));grade('Recomendados para você',pop(pub).filter(j=>!F.has(j.id)&&gosto.has(j.categoria)).slice(0,4));
+  return}
+ m.innerHTML=`<h1>${titulo||'Resultados da busca'}</h1><div class="loja"><aside class="box"><label>Ordenar</label><select name="ord"><option value="">Mais recentes</option><option value="p">Mais jogados</option><option value="d">Destaques</option></select><p>Categorias</p>${['',...CATS].map(c=>`<label><input type="radio" name="cat" value="${c}" ${c===cat?'checked':''}> ${c||'Todas'}</label>`).join('')}</aside><div id="res"></div></div>`;
+ const desenhar=()=>{const q=$('#q').value.toLowerCase(),c=m.querySelector('[name=cat]:checked').value,o=m.querySelector('[name=ord]').value;
+  let l=(filtro?J.filter(filtro):pub).filter(j=>(!c||j.categoria===c)&&j.nome.toLowerCase().includes(q));
+  if(o==='p')l=pop(l);if(o==='d')l.sort((a,b)=>b.destaque-a.destaque);
+  const r=$('#res');r.innerHTML=l.length?'':'<div class="box">Nenhum jogo encontrado. Mude a busca ou os filtros.</div>';grade(l.length+' jogos',l,r)};
+ m.oninput=desenhar;desenhar();
+}
+$('#q').oninput=()=>$('#res')?m.oninput():lib();
+function meus(){
+ m.oninput=null;const l=J.filter(j=>j.autor===eu.id);m.innerHTML='<h1>Meus jogos</h1>'+(l.length?'':'<p>Você ainda não enviou jogos.</p>');
+ l.forEach(j=>{const d=document.createElement('div');d.className='box l';d.innerHTML=`<span style="flex:1">${esc(j.nome)} ${selo(j.status)}<br><small>Enviado em ${new Date(j.criado).toLocaleDateString('pt-BR')}${j.motivo_status?'. Motivo: '+esc(j.motivo_status):''}</small></span>`;d.append(btn('Testar',()=>jogo(j)));m.append(d)});
+}
+function perfil(id){
+ m.oninput=null;const l=J.filter(j=>j.autor===id&&j.status==='aprovado'),meu=eu&&eu.id===id;
+ db.from('perfis').select().eq('id',id).single().then(r=>{const u=ok(r);
+  m.innerHTML=`<div class="l perfil"><span class="av">${esc(u.nome[0].toUpperCase())}</span><div><h1>${esc(u.nome)}</h1><span>${esc(u.papel)}, ${l.length} jogos, ${l.reduce((t,j)=>t+(N[j.id]||0),0)} partidas</span></div></div><p>${esc(u.bio)}</p>`;
+  if(meu){m.insertAdjacentHTML('beforeend',`<form id="bio"><label>Sobre você<textarea name="bio" maxlength="500">${esc(u.bio)}</textarea></label><button class="p">Salvar perfil</button></form>`);$('#bio').onsubmit=async e=>{e.preventDefault();ok(await db.from('perfis').update(campos(e.target)).eq('id',id));perfil(id)}}
+  grade('Jogos publicados',l);if(meu)grade('Favoritos',J.filter(j=>F.has(j.id)&&j.status==='aprovado'))});
+}
+const capa=j=>j.capa?`<img class="capa" src="${esc(j.capa)}" alt="">`:'<span class="capa"></span>';
+async function jogo(j){
+ m.oninput=null;
+ m.innerHTML=`<h1>${esc(j.nome)}</h1><p>${esc(j.categoria)}, por ${esc(j.perfis.nome)}, publicado em ${new Date(j.criado).toLocaleDateString('pt-BR')}</p><p style="white-space:pre-wrap">${esc(j.descricao)}</p><div class="l" id="ac"></div><div id="area">${capa(j)}</div>`;
+ const ac=$('#ac');
+ ac.append(btn('Jogar',async()=>{db.rpc('contar',{alvo:j.id}).then();const d=ok(await db.from('jogos').select('html,url').eq('id',j.id).single());const f=document.createElement('iframe');
+  f.setAttribute('sandbox','allow-scripts allow-pointer-lock');f.referrerPolicy='no-referrer';f.allow="camera 'none'; microphone 'none'; geolocation 'none'";f.title=j.nome;if(d.html)f.srcdoc=`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' https: blob:;style-src 'unsafe-inline' https:;img-src https: data: blob:;media-src https: data: blob:;font-src https: data:;connect-src data: blob:;form-action 'none'">`+d.html;else f.src=d.url;$('#area').replaceChildren(f)},'p'));
+ ac.append(btn('Ver criador',()=>perfil(j.autor)));
+ if(!eu)return;
+ ac.append(btn(F.has(j.id)?'Remover dos favoritos':'Favoritar',async()=>{ok(F.has(j.id)?await db.from('favoritos').delete().eq('jogo',j.id):await db.from('favoritos').insert({jogo:j.id}));F.has(j.id)?F.delete(j.id):F.add(j.id);jogo(j)}),
+ btn('Denunciar',()=>{$('#area').innerHTML=`<form id="d"><label>Motivo<select name="motivo">${ops(MOT)}</select></label><label>Descrição (opcional)<textarea name="descricao" maxlength="1000"></textarea></label><button class="p">Enviar denúncia</button></form>`;
+  $('#d').onsubmit=async e=>{e.preventDefault();ok(await db.from('denuncias').insert({jogo:j.id,...campos(e.target)}));alert('Denúncia enviada');jogo(j)}}));
+}
+function entrar(){
+ m.oninput=null;m.innerHTML=`<h1>Entrar</h1><form id="f"><label>Nome de usuário (só no cadastro)<input name="nome" maxlength="30" autocomplete="username"></label><label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha (mínimo 8 no cadastro)<input name="password" type="password" autocomplete="current-password"></label><button class="p" value="in">Entrar</button><button value="up">Criar conta</button><button value="rec">Recuperar senha</button></form>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();const d=campos(e.target),a=e.submitter.value,email=d.email.trim(),password=d.password,nome=d.nome.trim(),bs=e.target.querySelectorAll('button');
+  bs.forEach(b=>b.disabled=true);
+  try{
+   if(a==='rec'){ok(await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname}));return alert('Se houver conta com este e-mail, você receberá um link')}
+   if(!password)return alert('Informe a senha');
+   if(a==='up'){if(nome.length<3)return alert('Nome de usuário: mínimo 3 caracteres');if(password.length<8)return alert('Senha: mínimo 8 caracteres');
+    if(!ok(await db.rpc('nome_livre',{n:nome})))return alert('Este nome já está em uso');
+    const r=ok(await db.auth.signUp({email,password,options:{data:{nome},emailRedirectTo:location.origin+location.pathname}}));if(!r.session)return alert('Confira seu e-mail para confirmar o cadastro. Se já tiver conta, use Entrar.')}
+   else ok(await db.auth.signInWithPassword({email,password}));
+   await ir();
+  }finally{bs.forEach(b=>b.disabled=false)}};
+}
+function novaSenha(){
+ m.oninput=null;m.innerHTML=`<h1>Nova senha</h1><form id="f"><label>Senha (mínimo 8)<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><button class="p">Salvar senha</button></form>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();ok(await db.auth.updateUser(campos(e.target)));alert('Senha alterada');lib()};
+}
+function publicar(){
+ m.oninput=null;m.innerHTML=`<h1>Publicar jogo</h1><form id="f"><label>Nome<input name="nome" required maxlength="80"></label><label>Descrição e como jogar<textarea name="descricao" required maxlength="2000"></textarea></label><label>Categoria<select name="categoria">${ops(CATS)}</select></label><label>Capa (até 2 MB)<input type="file" id="img" accept="image/png,image/jpeg,image/webp"></label><label>Arquivo .html único (até 2 MB)<input type="file" id="arq" accept=".html"></label><label>ou endereço do jogo<input name="url" type="url" pattern="https://.*"></label><button class="p">Enviar para análise</button></form>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();const d=campos(e.target),a=$('#arq').files[0],i=$('#img').files[0];
+  if(a&&d.url)return alert('Use o arquivo ou o endereço, não os dois');if(i&&(i.size>2097152||!/^image\/(png|jpeg|webp)$/.test(i.type)))return alert('Capa: PNG, JPG ou WebP de até 2 MB');if(a&&a.size>2e6)return alert('O jogo passa de 2 MB');if(!a&&!d.url)return alert('Envie um arquivo ou informe um endereço');
+  d.url=a?null:d.url;d.html=a?await a.text():null;
+  if(i){const p=eu.id+'/'+crypto.randomUUID();ok(await db.storage.from('capas').upload(p,i));d.capa=db.storage.from('capas').getPublicUrl(p).data.publicUrl}
+  ok(await db.from('jogos').insert(d));alert('Jogo enviado para análise');await carregar();meus()};
+}
+async function admin(aba='Visão geral',st=''){
+ m.innerHTML='<div class="load"></div>';await carregar();m.oninput=null;
+ const D=ok(await db.from('denuncias').select('*,jogos(nome),perfis(nome)').order('criado',{ascending:false})),A=D.filter(d=>d.status==='aberta'),U=ok(await db.from('perfis').select().order('nome'));
+ m.innerHTML='<h1>Painel administrativo</h1><div class="adm"><aside></aside><section></section></div>';
+ const c=m.querySelector('section');
+ ['Visão geral','Jogos','Denúncias','Usuários'].forEach(a=>m.querySelector('aside').append(btn(a,()=>admin(a),a===aba&&!st?'p':'')));
+ m.querySelector('aside').append(btn('Moderação',()=>admin('Jogos','pendente'),st==='pendente'?'p':''));
+ const tabela=linhas=>{const d=document.createElement('div');d.className='box';const t=document.createElement('table');const H={Jogos:['Jogo','Status','Categoria','Criador','Enviado','Motivo'],'Denúncias':['Jogo','Status','Denúncia','Decisão'],'Usuários':['Usuário','Papel','Situação']}[aba];const hr=t.createTHead().insertRow();[...H,'Ações'].forEach(x=>{const h=document.createElement('th');h.textContent=x;hr.append(h)});const tb=t.createTBody();linhas.forEach(([txt,...bs])=>{const r=tb.insertRow(),cel=txt.split(' | ');H.forEach((_,i)=>r.insertCell().textContent=cel[i]||'');const x=document.createElement('div');x.className='l';x.append(...bs);r.insertCell().append(x)});d.append(t);c.append(linhas.length?d:'Nada por aqui.')};
+ const mudar=(id,v)=>async()=>{if(v.status){v.motivo_status=null;if(v.status!=='aprovado'){const t=prompt('Motivo (o criador verá):');if(!t)return;v.motivo_status=t}}ok(await db.from('jogos').update(v).eq('id',id));admin(aba,st)};
+ const filtro=(ops_,)=>{const x=document.createElement('select');x.setAttribute('aria-label','Filtrar por status');x.innerHTML='<option value="">Todos os status</option>'+ops(ops_);x.value=st;x.onchange=()=>admin(aba,x.value);c.append(x)};
+ if(aba==='Visão geral'){
+  c.innerHTML='<div class="st">'+[['Usuários',U.length],['Jogos',J.length],['Aguardando',J.filter(j=>j.status==='pendente').length],['Denúncias abertas',A.length],['Partidas',Object.values(N).reduce((a,b)=>a+b,0)]].map(([t,v])=>`<div>${t}<strong>${v}</strong></div>`).join('')+'</div>';
+  const grafico=(t,chaves,campo)=>{const v=chaves.map(k=>J.filter(j=>j[campo]===k).length),max=Math.max(1,...v);c.insertAdjacentHTML('beforeend',`<h2>${t}</h2><div class="box">${chaves.map((k,i)=>`<div class="bar"><span>${k}</span><i style="width:${v[i]/max*100}%"></i><span>${v[i]}</span></div>`).join('')}</div>`)};
+  const crescer=(t,l)=>{const ms=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i+1);d.setHours(0,0,0,0);return d}),v=ms.map(f=>l.filter(x=>x.criado&&new Date(x.criado)<f).length),max=Math.max(1,...v);
+   c.insertAdjacentHTML('beforeend',`<h2>${t}</h2><div class="box col">${ms.map((f,i)=>`<div>${v[i]}<i style="height:${v[i]/max*120}px"></i>${new Date(f-1).toLocaleDateString('pt-BR',{month:'short'})}</div>`).join('')}</div>`)};
+  crescer('Crescimento de jogos (total acumulado)',J);if(U.some(u=>u.criado))crescer('Crescimento de usuários (total acumulado)',U);
+  grafico('Jogos por situação',['pendente','aprovado','rejeitado','suspenso'],'status');grafico('Jogos por categoria',CATS,'categoria')}
+ if(aba==='Jogos'){filtro(['pendente','aprovado','rejeitado','suspenso']);tabela([...J].filter(j=>!st||j.status===st).sort((a,b)=>(b.status==='pendente')-(a.status==='pendente')).map(j=>[`${j.nome} | ${j.status} | ${j.categoria} | ${j.perfis.nome} | ${new Date(j.criado).toLocaleDateString('pt-BR')}${j.motivo_status?' | motivo: '+j.motivo_status:''}`,btn('Testar',()=>jogo(j)),btn('Aprovar',mudar(j.id,{status:'aprovado'})),btn('Rejeitar',mudar(j.id,{status:'rejeitado'})),btn('Suspender',mudar(j.id,{status:'suspenso'})),btn(j.destaque?'Tirar destaque':'Destacar',mudar(j.id,{destaque:!j.destaque})),btn('Excluir',async()=>{if(confirm('Excluir o jogo?')){ok(await db.from('jogos').delete().eq('id',j.id));admin(aba,st)}})]))}
+ if(aba==='Denúncias'){filtro(['aberta','resolvida','improcedente']);
+  const decidir=(d,suspender)=>async()=>{const texto=prompt('Registre sua decisão:');if(!texto)return;ok(await db.rpc('decidir',{den:d.id,suspender,texto}));admin(aba,st)};
+  tabela(D.filter(d=>!st||d.status===st).map(d=>[`${d.jogos.nome} | ${d.status} | ${d.motivo}. ${d.descricao||'Sem descrição'} (por ${d.perfis.nome}, ${new Date(d.criado).toLocaleDateString('pt-BR')})${d.decisao?' | decisão: '+d.decisao:''}`,...(d.status==='aberta'?[btn('Suspender jogo',decidir(d,true)),btn('Improcedente',decidir(d,false))]:[])]))}
+ if(aba==='Usuários')tabela(U.map(u=>[`${u.nome} | ${u.papel} | ${u.banido?'banido':'ativo'}`,btn(u.banido?'Reativar':'Banir',async()=>{ok(await db.rpc('banir',{alvo:u.id,valor:!u.banido}));admin(aba)})]));
+}
+db.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(novaSenha,500)});
+ir().then(()=>{if(recup)novaSenha()});
+</script></html>
